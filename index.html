@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alraedah Crowdfunding — Platform Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1F6;
+    --surface: #FFFFFF;
+    --surface-warm: #F8F9FB;
+    --border: #DDE1E8;
+    --border-light: #E8EBF0;
+    --text: #1A1F2B;
+    --text-mid: #5A6377;
+    --text-light: #8B95A8;
+    --blue: #3B6CE7;
+    --blue-soft: #EBF0FC;
+    --green: #1A7A4C;
+    --green-soft: #E4F3EC;
+    --green-dot: #9ECDB5;
+    --amber: #B45309;
+    --amber-soft: #FDF3E3;
+    --red: #C4442D;
+    --red-soft: #FBEAE7;
+    --red-dot: #E09B8F;
+    --purple: #6B4FBF;
+    --purple-soft: #F0ECF9;
+    --teal: #1A8A7D;
+    --teal-soft: #E4F5F3;
+    --slate: #7B7974;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 960px; margin: 0 auto; padding: 56px 40px 72px; }
+
+  /* ── Header ── */
+  .header { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--border-light); }
+  .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .brand { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 500; color: var(--text-mid); font-style: italic; }
+  .timestamp { font-size: 12px; color: var(--text-light); font-weight: 500; }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: 40px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 8px; }
+  .hero p { font-size: 15px; color: var(--text-mid); max-width: 520px; }
+
+  /* ── Labels ── */
+  .s-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 20px; }
+  .s-heading { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .s-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 28px; }
+
+  .block { margin-bottom: 64px; }
+
+  /* ── Metrics ── */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .m-card { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 24px 20px; transition: box-shadow 0.3s; }
+  .m-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+  .m-val { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-bottom: 6px; }
+  .m-name { font-size: 13px; color: var(--text-mid); font-weight: 500; margin-bottom: 12px; }
+  .m-detail { font-size: 12px; color: var(--text-light); padding-top: 10px; border-top: 1px solid var(--border-light); }
+
+  /* ── Wins & Challenges ── */
+  .wc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .wc { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 24px; }
+  .wc-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+  .wc.wins .wc-title { color: var(--green); }
+  .wc.challenges .wc-title { color: var(--red); }
+  .wc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .wc-list li { font-size: 13.5px; color: var(--text-mid); padding-left: 20px; position: relative; line-height: 1.55; }
+  .wc-list li::before { content: ''; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; }
+  .wc.wins .wc-list li::before { background: var(--green-dot); }
+  .wc.challenges .wc-list li::before { background: var(--red-dot); }
+
+  /* ── Fork ── */
+  .fork-sw { display: flex; gap: 5px; background: var(--surface); border-radius: var(--radius); padding: 5px; max-width: 420px; margin: 0 auto 28px; border: 1px solid var(--border-light); }
+  .f-btn { flex: 1; padding: 11px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.3s; border: none; background: transparent; color: var(--text-light); font-family: 'Plus Jakarta Sans', sans-serif; }
+  .f-btn:hover { color: var(--text-mid); }
+  .f-btn.on-a { background: var(--purple); color: #fff; box-shadow: 0 2px 12px rgba(107,79,191,0.2); }
+  .f-btn.on-b { background: var(--teal); color: #fff; box-shadow: 0 2px 12px rgba(26,138,125,0.2); }
+  .fv { display: none; animation: up 0.35s ease; }
+  .fv.show { display: block; }
+  @keyframes up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .pc { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); overflow: hidden; }
+  .pc-top { padding: 28px 32px 24px; border-bottom: 1px solid var(--border-light); }
+  .pc-tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .pc-tag.a { background: var(--purple-soft); color: var(--purple); }
+  .pc-tag.b { background: var(--teal-soft); color: var(--teal); }
+  .pc-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .pc-desc { font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+  .pc-body { padding: 24px 32px 28px; }
+
+  .ml { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 12px; }
+  .bl { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .bl-i { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-mid); padding: 10px 14px; background: var(--surface-warm); border-radius: var(--radius-sm); border: 1px solid var(--border-light); }
+  .bt { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 10px; flex-shrink: 0; }
+  .bt.product { background: var(--blue-soft); color: var(--blue); }
+  .bt.compliance { background: var(--purple-soft); color: var(--purple); }
+  .bt.business { background: var(--amber-soft); color: var(--amber); }
+
+  .hyp { padding: 16px 20px; border-radius: var(--radius-sm); font-size: 13.5px; line-height: 1.6; color: var(--text-mid); }
+  .hyp.a { background: var(--purple-soft); border-left: 3px solid var(--purple); }
+  .hyp.b { background: var(--teal-soft); border-left: 3px solid var(--teal); }
+  .hyp-l { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-style: normal; margin-bottom: 4px; display: block; }
+  .hyp.a .hyp-l { color: var(--purple); }
+  .hyp.b .hyp-l { color: var(--teal); }
+
+  /* Guarantee tabs */
+  .gt { display: flex; gap: 8px; margin-bottom: 20px; }
+  .g-btn { flex: 1; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center; border: 1.5px solid var(--border); background: var(--surface); color: var(--text-light); font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s; }
+  .g-btn:hover { border-color: var(--teal); color: var(--text-mid); }
+  .g-btn.on { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+  .gp { display: none; animation: up 0.25s ease; }
+  .gp.show { display: block; }
+
+  .db { background: var(--surface-warm); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+  .db-t { font-size: 14px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .dg { display: grid; grid-template-columns: 130px 1fr; gap: 8px 16px; font-size: 13px; }
+  .dg dt { color: var(--text-light); font-weight: 500; }
+  .dg dd { color: var(--text-mid); }
+  .dc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .dc-c { padding: 14px 16px; border-radius: var(--radius-sm); font-size: 12.5px; }
+  .dc-c.pro { background: var(--green-soft); }
+  .dc-c.con { background: var(--red-soft); }
+  .dc-l { font-weight: 700; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .dc-c.pro .dc-l { color: var(--green); }
+  .dc-c.con .dc-l { color: var(--red); }
+  .dc-c ul { list-style: none; font-size: 12.5px; color: var(--text-mid); display: flex; flex-direction: column; gap: 4px; }
+  .dc-c ul li { padding-left: 12px; position: relative; }
+  .dc-c ul li::before { content: '→'; position: absolute; left: 0; color: var(--text-light); font-size: 11px; }
+
+  /* ── Roadmap ── */
+  .rm-nav { display: flex; gap: 4px; margin-bottom: 36px; }
+  .pill { padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text-light); font-family: 'Plus Jakarta Sans', sans-serif; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+  .pill:hover { border-color: var(--text-light); color: var(--text-mid); }
+  .pill.on { background: var(--text); color: #fff; border-color: var(--text); }
+  .pill-n { font-size: 11px; font-weight: 700; opacity: 0.7; }
+
+  .rs { margin-bottom: 44px; }
+  .rs-h { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .rs-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .rs-dot.done { background: var(--green); }
+  .rs-dot.ip { background: var(--amber); }
+  .rs-dot.bl { background: var(--slate); }
+  .rs-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; }
+  .rs-n { font-size: 11px; font-weight: 600; color: var(--text-light); background: var(--surface-warm); padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border-light); }
+
+  .rc-grid { display: grid; gap: 10px; }
+  .rc { background: var(--surface); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 20px 24px; transition: all 0.25s; }
+  .rc:hover { border-color: var(--border); box-shadow: 0 3px 16px rgba(0,0,0,0.04); }
+  .rc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .rc-name { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+  .rc-chips { display: flex; gap: 4px; flex-shrink: 0; }
+  .chip { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .chip.product { background: var(--blue-soft); color: var(--blue); }
+  .chip.compliance { background: var(--purple-soft); color: var(--purple); }
+  .chip.marketing { background: var(--amber-soft); color: var(--amber); }
+  .chip.business { background: var(--amber-soft); color: var(--amber); }
+  .rc-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.55; }
+
+  /* Risk tooltip */
+  .risk-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    cursor: help;
+  }
+
+  .risk-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: var(--red-soft);
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s;
+  }
+
+  .risk-badge:hover { background: #F5D4CF; }
+
+  .risk-tip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    padding: 14px 16px;
+    background: var(--text);
+    color: #E8EBF0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    font-weight: 400;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    z-index: 100;
+    transition: opacity 0.2s ease, visibility 0.2s;
+    pointer-events: none;
+  }
+
+  .risk-tip::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 24px;
+    width: 12px;
+    height: 12px;
+    background: var(--text);
+    transform: rotate(45deg);
+    border-radius: 2px;
+  }
+
+  .risk-wrap:hover .risk-tip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Sub-items */
+  .rc-subs { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .rc-sub { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text-mid); padding: 8px 12px; background: var(--surface-warm); border-radius: var(--radius-sm); border: 1px solid var(--border-light); line-height: 1.45; }
+  .rc-st { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 8px; flex-shrink: 0; margin-top: 2px; }
+  .rc-st.operations { background: #FFF1E6; color: #C2410C; }
+  .rc-st.product { background: var(--blue-soft); color: var(--blue); }
+  .rc-st.compliance { background: var(--purple-soft); color: var(--purple); }
+  .rc-st.business { background: var(--amber-soft); color: var(--amber); }
+  .rc-sd { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+
+  .rs.hidden { display: none; }
+
+  @media print { body { background: white; } .page { padding: 24px; } .fv { display: block !important; margin-bottom: 24px; } .fork-sw { display: none; } .gp { display: block !important; } .gt { display: none; } .rs { display: block !important; } .risk-tip { display: none; } }
+  @media (max-width: 768px) { .metrics { grid-template-columns: repeat(2, 1fr); } .wc-row { grid-template-columns: 1fr; } .dc { grid-template-columns: 1fr; } .dg { grid-template-columns: 110px 1fr; } }
+  @media (max-width: 640px) { .page { padding: 32px 20px 48px; } .hero h1 { font-size: 30px; } .fork-sw, .gt, .rm-nav { flex-direction: column; } .fork-sw { max-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-row">
+      <div class="brand">Alraedah Crowdfunding</div>
+      <div class="timestamp" id="ts"></div>
+    </div>
+    <div class="hero">
+      <h1>Platform Roadmap</h1>
+      <p>Where we stand, and what's next.</p>
+    </div>
+  </div>
+
+  <!-- 1. WHERE WE STAND -->
+  <div class="block">
+    <div class="s-label">Where we stand</div>
+    <div class="s-heading">Crowdfunding 1.0</div>
+    <div class="s-sub">Guaranteed opportunities at 7% annual effective rate, 0 fees.</div>
+
+    <div class="metrics">
+      <div class="m-card"><div class="m-val">284</div><div class="m-name">Total signups</div><div class="m-detail">53% approved KYC</div></div>
+      <div class="m-card"><div class="m-val">106K</div><div class="m-name">SAR invested</div><div class="m-detail">73.7K SAR in wallets</div></div>
+      <div class="m-card"><div class="m-val">3</div><div class="m-name">Opportunities funded</div><div class="m-detail">2 cancelled</div></div>
+      <div class="m-card"><div class="m-val">8</div><div class="m-name">Active investors</div><div class="m-detail">4% signup to invest</div></div>
+    </div>
+
+    <div class="wc-row">
+      <div class="wc wins">
+        <div class="wc-title">✓ Wins</div>
+        <ul class="wc-list">
+          <li>Tested the end-to-end cycle and product</li>
+          <li>Established and documented operations and SLAs</li>
+          <li>Mobile app development complete (iOS &amp; Android)</li>
+          <li>Returns Calculator and Auto-Invest shipped</li>
+        </ul>
+      </div>
+      <div class="wc challenges">
+        <div class="wc-title">✗ Challenges</div>
+        <ul class="wc-list">
+          <li>Shariah Committee mandated we stop communicating guarantee</li>
+          <li>SAMA mandated we stop any type of guarantee and submit NOC to resume</li>
+          <li>91% KYC-to-wallet drop-off — most approved users never fund their wallet and invest</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STRATEGIC FORK -->
+  <div class="block" style="text-align:center;">
+    <div class="s-label">What's next</div>
+    <div class="s-heading">Crowdfunding 2.0</div>
+    <div class="s-sub" style="max-width:480px;margin:0 auto 28px;">Two strategic paths under evaluation — each with its own backlog, dependencies, and hypothesis.</div>
+    <div class="fork-sw">
+      <button class="f-btn on-a" onclick="sp('a')">Financing as a Service</button>
+      <button class="f-btn" onclick="sp('b')">With Guarantee</button>
+    </div>
+  </div>
+
+  <div style="margin-top:-24px;margin-bottom:64px;">
+    <!-- Path A -->
+    <div class="fv show" id="va">
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-tag a">Path A</span>
+          <div class="pc-name">Financing as a Service</div>
+          <div class="pc-desc">Connect parties that want to do a financing deal (Lender / Borrower) in a structured way. Target companies that want to lend to their clients but don't have or aren't interested in obtaining a financing license.</div>
+        </div>
+        <div class="pc-body">
+          <div class="ml">Backlog</div>
+          <ul class="bl">
+            <li class="bl-i"><span class="bt product">Product</span> Flexible payout schedule builder</li>
+            <li class="bl-i"><span class="bt product">Product</span> Custom fee builder</li>
+            <li class="bl-i"><span class="bt product">Product</span> Custom landing page</li>
+            <li class="bl-i"><span class="bt compliance">Compliance</span> Explore option to have private opportunity listings</li>
+          </ul>
+          <div class="hyp a"><span class="hyp-l">Hypothesis</span>There's significant interest from companies that want to lend to their clients but are not interested in — or don't have — the financing license to do so.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Path B -->
+    <div class="fv" id="vb">
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-tag b">Path B</span>
+          <div class="pc-name">Crowdfunding with Guarantee</div>
+          <div class="pc-desc">List opportunities with a Shariah-approved guarantee structure. Two models under consideration — explore each below.</div>
+        </div>
+        <div class="pc-body">
+          <div class="gt">
+            <button class="g-btn on" onclick="sg('ipp')">Investor Protection Pool</button>
+            <button class="g-btn" onclick="sg('imp')">Implicit Guarantee</button>
+            <button class="g-btn" onclick="sg('ins')">Insurance (Takaful)</button>
+          </div>
+
+          <!-- IPP -->
+          <div class="gp show" id="gipp">
+            <div class="db">
+              <div class="db-t">📄 Investor Protection Pool — Summary</div>
+              <dl class="dg">
+                <dt>Structure</dt><dd>Segregated takaful-style fund, collectively owned by participating investors</dd>
+                <dt>Sharia basis</dt><dd>Tabarru' (voluntary donation) and ta'awun (mutual cooperation) per AAOIFI Standard No. 26</dd>
+                <dt>Funding</dt><dd>Investors contribute a % of returns (e.g. 1%) + Alraedah seeds with capital at launch</dd>
+                <dt>Coverage trigger</dt><dd>Individual instalment default — not opportunity-level</dd>
+                <dt>Payout basis</dt><dd>Limited to available pool balance; proportional if insufficient</dd>
+                <dt>Management</dt><dd>Alraedah as wakeel (agent) with Sharia Committee oversight</dd>
+                <dt>Deficit mechanism</dt><dd>Alraedah provides qard hasan (interest-free loan), repaid from future surpluses</dd>
+                <dt>Surplus</dt><dd>Accumulate as reserves initially; distribute to participants once mature</dd>
+                <dt>Pool investments</dt><dd>Sharia-compliant low-risk instruments (short-term murabaha, Islamic money market)</dd>
+                <dt>Wind-down</dt><dd>Distribute to participants; if impractical, directed to charity</dd>
+              </dl>
+              <div class="dc">
+                <div class="dc-c pro">
+                  <div class="dc-l">✓ Strengths</div>
+                  <ul>
+                    <li>Marketable — visible platform feature investors can see</li>
+                    <li>Established takaful precedent (AAOIFI-backed)</li>
+                    <li>Self-funding — scales with portfolio growth</li>
+                    <li>Off-balance sheet; preserves agent classification</li>
+                    <li>Stronger SAMA NOC case (collective protection, not guarantee)</li>
+                  </ul>
+                </div>
+                <div class="dc-c con">
+                  <div class="dc-l">✗ Open Questions</div>
+                  <ul>
+                    <li>Contribution rate (0.5–2%) balancing protection vs. competitiveness</li>
+                    <li>Seed capital amount required from Alraedah at launch</li>
+                    <li>Maximum qard hasan commitment if pool runs short</li>
+                    <li>Mandatory vs. opt-in participation (opt-out weakens Sharia framing)</li>
+                    <li>Requires Sharia Committee formal approval + SAMA NOC</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Implicit -->
+          <div class="gp" id="gimp">
+            <div class="db">
+              <div class="db-t">📄 Implicit Guarantee Model — Summary</div>
+              <dl class="dg">
+                <dt>Structure</dt><dd>Contractual right for Alraedah to cover investor losses from time to time, at its discretion</dd>
+                <dt>Sharia basis</dt><dd>Sharia Committee suggested as Option 1 — less formally grounded than takaful</dd>
+                <dt>Funding</dt><dd>100% from Alraedah's balance sheet — no investor contribution</dd>
+                <dt>Coverage trigger</dt><dd>At Alraedah's discretion when borrower defaults occur</dd>
+                <dt>Payout basis</dt><dd>Alraedah decides if and how much to cover — no formal obligation</dd>
+                <dt>Marketing</dt><dd>Cannot be communicated to investors — must stay hidden to avoid guarantee perception</dd>
+                <dt>Scalability</dt><dd>Limited by Alraedah's balance sheet capacity</dd>
+              </dl>
+              <div class="dc">
+                <div class="dc-c pro">
+                  <div class="dc-l">✓ Strengths</div>
+                  <ul>
+                    <li>Simpler to implement — contractual clause only</li>
+                    <li>No investor-facing product changes needed</li>
+                    <li>Faster to deploy — less regulatory setup</li>
+                  </ul>
+                </div>
+                <div class="dc-c con">
+                  <div class="dc-l">✗ Weaknesses</div>
+                  <ul>
+                    <li>Cannot be marketed — invisible to investors</li>
+                    <li>Higher Sharia risk — could be read as implied guarantee</li>
+                    <li>100% financial burden on Alraedah</li>
+                    <li>Weaker SAMA NOC case — looks like unilateral guarantee</li>
+                    <li>Accounting risk — possible reclassification from agent to principal</li>
+                    <li>No competitive advantage — not a differentiator</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insurance -->
+          <div class="gp" id="gins">
+            <div class="db">
+              <div class="db-t">📄 Insurance Model (Takaful Al Rajhi) — Summary</div>
+              <dl class="dg">
+                <dt>Structure</dt><dd>Third-party takaful insurance policy covering investor losses on defaulted opportunities</dd>
+                <dt>Provider</dt><dd>Takaful Al Rajhi — licensed Sharia-compliant insurance provider</dd>
+                <dt>Funding</dt><dd>Premium paid by Alraedah, borrower, or embedded in platform fees</dd>
+                <dt>Coverage trigger</dt><dd>Borrower default on scheduled instalments after grace period</dd>
+                <dt>Payout basis</dt><dd>Per insurance policy terms — coverage limits and exclusions apply</dd>
+                <dt>Sharia basis</dt><dd>Takaful is an established Sharia-compliant insurance model with broad scholarly acceptance</dd>
+              </dl>
+              <div class="dc">
+                <div class="dc-c pro">
+                  <div class="dc-l">✓ Strengths</div>
+                  <ul>
+                    <li>Fully external — no balance sheet exposure for Alraedah</li>
+                    <li>Established Sharia-compliant product with regulatory precedent</li>
+                    <li>Marketable to investors as third-party protection</li>
+                    <li>Simpler governance — managed by insurance provider</li>
+                  </ul>
+                </div>
+                <div class="dc-c con">
+                  <div class="dc-l">✗ Open Questions</div>
+                  <ul>
+                    <li>Premium cost and who bears it (Alraedah, borrower, or investor)</li>
+                    <li>Coverage scope — full principal or partial</li>
+                    <li>Policy exclusions and claim process complexity</li>
+                    <li>Impact on opportunity pricing and investor returns</li>
+                    <li>Takaful Al Rajhi appetite for crowdfunding credit risk</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ml" style="margin-top:4px;">Backlog</div>
+          <ul class="bl">
+            <li class="bl-i"><span class="bt business">Business</span> Decide on guarantee type (IPP vs. implicit)</li>
+            <li class="bl-i"><span class="bt business">Business</span> Get Shariah Committee approval</li>
+            <li class="bl-i"><span class="bt business">Business</span> Get SAMA NOC</li>
+            <li class="bl-i"><span class="bt product">Product</span> Update product experience to reflect new guarantee structure</li>
+          </ul>
+          <div class="hyp b"><span class="hyp-l">Hypothesis</span>Going to market with a non-guaranteed product is risky given high default rates and multiple competitors already offering it. A guaranteed product is how we differentiate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ROADMAP -->
+  <div class="block">
+    <div class="s-label">Roadmap</div>
+    <div class="rm-nav">
+      <button class="pill on" onclick="rf('all',this)">All <span class="pill-n">14</span></button>
+      <button class="pill" onclick="rf('done',this)">Completed <span class="pill-n">6</span></button>
+      <button class="pill" onclick="rf('ip',this)">In Progress <span class="pill-n">5</span></button>
+      <button class="pill" onclick="rf('bl',this)">Backlog <span class="pill-n">3</span></button>
+    </div>
+
+    <!-- Completed -->
+    <div class="rs" data-s="done">
+      <div class="rs-h"><div class="rs-dot done"></div><div class="rs-title">Completed</div><div class="rs-n">6</div></div>
+      <div class="rc-grid">
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Mobile App Penetration Testing</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">Third-party security assessment covering OWASP Mobile Top 10, API, and auth flows.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Mobile App Development</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">iOS and Android app build complete — onboarding, KYC, wallet, opportunity browsing, and investment execution.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Investment Contract Auto-Generation</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">Automated contract creation on successful investment to comply with SAMA requirement.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Expected Returns Calculator</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">Interactive tool for investors to model projected returns by opportunity type, amount, and tenor.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Auto-Invest Feature</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">Recurring investment automation — investors set amount, risk appetite, and frequency for hands-off portfolio building.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">SAMA Audit Remediation</div><div class="rc-chips"><span class="chip compliance">Compliance</span></div></div>
+          <div class="rc-desc">Closed correction plans for risk rating documentation gaps and guarantee practice observations. Delivered Risk Rating Framework.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Progress -->
+    <div class="rs" data-s="ip">
+      <div class="rs-h"><div class="rs-dot ip"></div><div class="rs-title">In Progress</div><div class="rs-n">5</div></div>
+      <div class="rc-grid">
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Publish Statistics Page</div><div class="rc-chips"><span class="chip compliance">SAMA Mandate</span></div></div>
+          <div class="rc-desc">Public-facing statistics page showing default rate, total financing, total repaid amount, and average annual return. <a href="https://www.dnaneer.com/statistics" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:600;">Reference example →</a></div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Mobile App SAMA NOC</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">SAMA no-objection certificate submission for the mobile app. Pen testing complete — preparing application package.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top">
+            <div class="rc-name">Financing as a Service — Discovery &amp; Delivery</div>
+            <div class="rc-chips"><span class="chip business">Business</span><span class="chip product">Product</span></div>
+          </div>
+          <div class="rc-desc">Validating demand from companies that need structured lending infrastructure without a financing license.</div>
+          <div class="rc-subs">
+            <div class="rc-sub"><span class="rc-st product">Product</span> Flexible payout schedule builder</div>
+            <div class="rc-sub"><span class="rc-st product">Product</span> Custom fee builder</div>
+            <div class="rc-sub"><span class="rc-st product">Product</span> Custom landing page</div>
+            <div class="rc-sub"><span class="rc-st compliance">Compliance</span> Explore option to have private opportunity listings</div>
+          </div>
+        </div>
+        <div class="rc">
+          <div class="rc-top">
+            <div class="rc-name">Guaranteed Opportunities — Discovery &amp; Delivery</div>
+            <div class="rc-chips"><span class="chip business">Business</span><span class="chip product">Product</span></div>
+          </div>
+          <div class="rc-desc">Shariah Committee approval, guarantee type decision (IPP vs. implicit), and SAMA NOC application.</div>
+          <div class="rc-subs">
+            <div class="rc-sub"><span class="rc-st business">Business</span> Decide on guarantee type (IPP vs. implicit)</div>
+            <div class="rc-sub"><span class="rc-st business">Business</span> Get Shariah Committee approval</div>
+            <div class="rc-sub"><span class="rc-st business">Business</span> Get SAMA NOC</div>
+            <div class="rc-sub"><span class="rc-st product">Product</span> Update product experience to reflect new guarantee structure</div>
+          </div>
+        </div>
+        <div class="rc">
+          <div class="rc-top">
+            <div class="rc-name">Apple Pay Wallet Top-Up</div>
+            <div class="rc-chips">
+              <span class="chip product">Product</span>
+              <div class="risk-wrap">
+                <span class="risk-badge">⚠ Risk</span>
+                <div class="risk-tip">Two payment gateway providers dropped conversations after requesting SAMA NOC. May need to reconsider NOC requirement to unblock payment gateway integration.</div>
+              </div>
+            </div>
+          </div>
+          <div class="rc-desc">Apple Pay as a new payment method to improve wallet funding conversion rate.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backlog -->
+    <div class="rs" data-s="bl">
+      <div class="rs-h"><div class="rs-dot bl"></div><div class="rs-title">Backlog</div><div class="rs-n">3</div></div>
+      <div class="rc-grid">
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Usability Testing</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">End-to-end usability testing for both the mobile app and web app to identify friction points and prioritize future roadmap items.</div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Landing Page Optimization</div><div class="rc-chips"><span class="chip marketing">Marketing</span></div></div>
+          <div class="rc-desc">Conversion-focused redesign — trust signals, clearer CTAs, bilingual improvements, and A/B testing framework. <a href="https://tmdweb.github.io/alraedah-invest/v5" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:600;">Agency proposal →</a></div>
+        </div>
+        <div class="rc">
+          <div class="rc-top"><div class="rc-name">Lifecycle Notification System</div><div class="rc-chips"><span class="chip product">Product</span></div></div>
+          <div class="rc-desc">Bilingual trigger-based notifications across the investor journey — KYC reminders, funding nudges, opportunity alerts, repayment updates.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('ts').textContent = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  function sp(p){document.querySelectorAll('.f-btn').forEach(b=>b.className='f-btn');document.querySelectorAll('.fv').forEach(v=>v.classList.remove('show'));if(p==='a'){document.querySelectorAll('.f-btn')[0].classList.add('on-a');document.getElementById('va').classList.add('show')}else{document.querySelectorAll('.f-btn')[1].classList.add('on-b');document.getElementById('vb').classList.add('show')}}
+  function sg(t){document.querySelectorAll('.g-btn').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.gp').forEach(p=>p.classList.remove('show'));if(t==='ipp'){document.querySelectorAll('.g-btn')[0].classList.add('on');document.getElementById('gipp').classList.add('show')}else if(t==='imp'){document.querySelectorAll('.g-btn')[1].classList.add('on');document.getElementById('gimp').classList.add('show')}else{document.querySelectorAll('.g-btn')[2].classList.add('on');document.getElementById('gins').classList.add('show')}}
+  function rf(s,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');document.querySelectorAll('.rs').forEach(sec=>{if(s==='all')sec.classList.remove('hidden');else sec.classList.toggle('hidden',sec.dataset.s!==s)})}
+</script>
+</body>
+</html>
